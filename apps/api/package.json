@@ -1,8 +1,15 @@
 {
   "name": "api",
   "private": true,
+  "scripts": {
+    "start:dev": "node index.js"
+  },
   "dependencies": {
-    "express": "^4"
+    "express": "^4",
+    "bcryptjs": "^2",
+    "jsonwebtoken": "^9",
+    "pg": "^8",
+    "cors": "^2"
   }
 }
 
