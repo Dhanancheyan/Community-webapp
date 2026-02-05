@@ -1,31 +1,35 @@
 version: "3.9"
 
 services:
-  web:
-    image: node:20-alpine
-    working_dir: /app
-    command: sh -c "npm install && npm run dev"
-    ports:
-      - "3000:3000"
-    volumes:
-      - ./apps/web:/app
-
-  api:
-    image: node:20-alpine
-    working_dir: /app
-    command: sh -c "npm install && node index.js"
-    ports:
-      - "4000:4000"
-    volumes:
-      - ./apps/api:/app
-
   postgres:
     image: postgres:15
+    container_name: social-app-postgres
     environment:
       POSTGRES_DB: app
       POSTGRES_USER: app
       POSTGRES_PASSWORD: app
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
 
-  redis:
-    image: redis:7
+  api:
+    build: ./apps/api
+    container_name: social-app-api
+    depends_on:
+      - postgres
+    ports:
+      - "4000:4000"
+    command: npm start
 
+  web:
+    build: ./apps/web
+    container_name: social-app-web
+    depends_on:
+      - api
+    ports:
+      - "3000:3000"
+    command: npm run dev
+
+volumes:
+  postgres_data:

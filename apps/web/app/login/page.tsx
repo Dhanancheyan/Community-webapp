@@ -68,6 +68,22 @@ useEffect(() => {
         >
           Login
         </button>
+
+
+        <p className="text-sm text-neutral-400 text-center">
+          New here?{" "}
+          <a href="/register" className="text-blue-500 hover:underline">
+            Register
+          </a>
+        </p>
+
+        <div className="flex justify-center pt-2">
+          <img
+            src="/logo.png"
+            alt="Logo"
+            className="h-10 w-10 rounded-md object-cover"
+          />
+        </div>
       </div>
     </main>
   );
