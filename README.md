@@ -17,6 +17,28 @@ A full-stack college community platform with posts, comments, likes, direct and 
 
 ---
 
+## Screenshots
+
+Home  
+![Home](screenshots/home.PNG)
+
+Login  
+![Login](screenshots/login.PNG)
+
+Register  
+![Register](screenshots/register.PNG)
+
+Chat  
+![Chat](screenshots/chat.PNG)
+
+Marketplace  
+![Marketplace](screenshots/market.PNG)
+
+Admin  
+![Admin](screenshots/admin.PNG)
+
+---
+
 ## Tech Stack
 
 * Frontend: Next.js (React)
@@ -103,5 +125,3 @@ This project is for educational and community use. Add a license if you plan to 
 ## Author
 
 **Dhanancheyan**  
-PhD Scholar, Computer Science and Engineering  
-NIT Trichy
